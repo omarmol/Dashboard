@@ -482,3 +482,190 @@ async function CargarEstadoPuerto(nombreDOM, fechaStr) {
         alert("Ocurrió un error: " + error);
     }
 }
+
+
+async function CargarGasCumplimientoEjecutadoKpi(nombreDOM, fechaStr) {
+
+    try {
+
+        let objDOM = document.getElementById(nombreDOM);
+        let indicador = objDOM.querySelector('.kpi-value');
+        let cumplimiento_hoy = objDOM.querySelector('.cumplimiento-hoy');
+        //let cumplimiento_ayer = objDOM.querySelector('.cumplimiento-ayer');
+
+        //console.log('api/gas/kpi-cumplimiento-transito?fecha=' + fechaStr + '');
+        let res = await fetch('api/gas/kpi-cumplimiento-transito?fecha=' + fechaStr + '');
+        let dataOriginal = await res.json();
+
+        //console.log(dataOriginal);
+
+        if (dataOriginal.cantidad_datos > 0) {
+            indicador.innerText = dataOriginal.ejecutado_hoy.toLocaleString('es-BO');
+
+            if (dataOriginal.cumplimiento_hoy < 0) {
+                cumplimiento_hoy.innerText = "▼ " + dataOriginal.cumplimiento_hoy + "% vs. programado";
+                cumplimiento_hoy.classList.add('down');
+                cumplimiento_hoy.classList.remove('up');
+            } 
+            else if (dataOriginal.cumplimiento_hoy > 0) {
+                cumplimiento_hoy.innerText = "▲ " + dataOriginal.cumplimiento_hoy + "% vs. programado";
+                cumplimiento_hoy.classList.add('up');
+                cumplimiento_hoy.classList.remove('down');
+            }
+            else if (dataOriginal.cumplimiento_hoy === 0) {
+                cumplimiento_hoy.innerText = "100% cumplimiento vs. programado";
+                cumplimiento_hoy.classList.add('up');
+                cumplimiento_hoy.classList.remove('down');
+            }
+
+
+            // if (dataOriginal.cumplimiento_ayer < 0) {
+            //     cumplimiento_ayer.innerText = "▼ " + dataOriginal.cumplimiento_ayer + "% vs. ayer";
+            //     cumplimiento_ayer.classList.add('down');
+            //     cumplimiento_ayer.classList.remove('up');
+            // } 
+            // else if (dataOriginal.cumplimiento_ayer > 0) {
+            //     cumplimiento_ayer.innerText = "▲ " + dataOriginal.cumplimiento_ayer + "% vs. ayer";
+            //     cumplimiento_ayer.classList.add('up');
+            //     cumplimiento_ayer.classList.remove('down');
+            // }
+            // else if (dataOriginal.cumplimiento_ayer === 0) {
+            //     cumplimiento_ayer.innerText = "Similar vs. ayer";
+            //     cumplimiento_ayer.classList.add('up');
+            //     cumplimiento_ayer.classList.remove('down');
+            // }
+
+           
+        } else {
+            indicador.innerText = "Sin Datos";
+            cumplimiento_hoy.innerText = "";
+            //cumplimiento_ayer.innerText = "";
+        }
+
+    }
+    catch (error) {
+        console.error("Ocurrió un error: ", error);
+        alert("Ocurrió un error: " + error);
+    }
+    // Ajustar mapa automáticamente al cambiar el tamaño del widget
+    //window.addEventListener('resize', () => chartMapa.resize());
+}
+
+async function CargarGasProgramadoTransitoKpi(nombreDOM, fechaStr) {
+
+    try {
+
+        let objDOM = document.getElementById(nombreDOM);
+        let indicador = objDOM.querySelector('.kpi-value');
+        //let cumplimiento_hoy = objDOM.querySelector('.cumplimiento-hoy');
+        //let cumplimiento_ayer = objDOM.querySelector('.cumplimiento-ayer');
+
+        //console.log('api/gas/kpi-cumplimiento-transito?fecha=' + fechaStr + '');
+        let res = await fetch('api/gas/kpi-cumplimiento-transito?fecha=' + fechaStr + '');
+        let dataOriginal = await res.json();
+
+        //console.log(dataOriginal);
+
+        if (dataOriginal.cantidad_datos > 0) {
+            indicador.innerText = dataOriginal.programado_hoy.toLocaleString('es-BO');
+
+           
+        } else {
+            indicador.innerText = "Sin Datos";
+            cumplimiento_hoy.innerText = "";
+            //cumplimiento_ayer.innerText = "";
+        }
+
+    }
+    catch (error) {
+        console.error("Ocurrió un error: ", error);
+        alert("Ocurrió un error: " + error);
+    }
+    // Ajustar mapa automáticamente al cambiar el tamaño del widget
+    //window.addEventListener('resize', () => chartMapa.resize());
+}
+
+async function CargarGasCumplimientoProgramadoKpi(nombreDOM, fechaStr) {
+
+    try {
+
+        let objDOM = document.getElementById(nombreDOM);
+        let indicador = objDOM.querySelector('.kpi-value');
+        let cumplimiento_ayer = objDOM.querySelector('.cumplimiento-ayer');
+        //let cumplimiento_ayer = objDOM.querySelector('.cumplimiento-ayer');
+
+        //console.log('api/gas/kpi-cumplimiento-transito?fecha=' + fechaStr + '');
+        let res = await fetch('api/gas/kpi-cumplimiento-programado-transito?fecha=' + fechaStr + '');
+        let dataOriginal = await res.json();
+
+        //console.log(dataOriginal);
+
+        if (dataOriginal.cantidad_datos > 0) {
+            indicador.innerText = dataOriginal.programado_hoy.toLocaleString('es-BO');
+
+            if (dataOriginal.cumplimiento_ayer < 0) {
+                cumplimiento_ayer.innerText = "▼ " + dataOriginal.cumplimiento_ayer + "% vs. ayer";
+                cumplimiento_ayer.classList.add('down');
+                cumplimiento_ayer.classList.remove('up');
+            } 
+            else if (dataOriginal.cumplimiento_ayer > 0) {
+                cumplimiento_ayer.innerText = "▲ " + dataOriginal.cumplimiento_ayer + "% vs. ayer";
+                cumplimiento_ayer.classList.add('up');
+                cumplimiento_ayer.classList.remove('down');
+            }
+            else if (dataOriginal.cumplimiento_ayer === 0) {
+                cumplimiento_ayer.innerText = "100% vs. ayer";
+                cumplimiento_ayer.classList.add('up');
+                cumplimiento_ayer.classList.remove('down');
+            }
+
+           
+        } else {
+            indicador.innerText = "Sin Datos";
+            cumplimiento_ayer.innerText = "";
+            //cumplimiento_ayer.innerText = "";
+        }
+
+    }
+    catch (error) {
+        console.error("Ocurrió un error: ", error);
+        alert("Ocurrió un error: " + error);
+    }
+    // Ajustar mapa automáticamente al cambiar el tamaño del widget
+    //window.addEventListener('resize', () => chartMapa.resize());
+}
+
+
+async function CargarGasProveedoresActivosKpi(nombreDOM, fechaStr) {
+
+    try {
+
+        let objDOM = document.getElementById(nombreDOM);
+        let indicador_activos = objDOM.querySelector('.kpi-value');
+        let indicador_total = objDOM.querySelector('.kpi-unit');
+        //let cumplimiento_ayer = objDOM.querySelector('.cumplimiento-ayer');
+        //let cumplimiento_ayer = objDOM.querySelector('.cumplimiento-ayer');
+
+        //console.log('api/gas/kpi-cumplimiento-transito?fecha=' + fechaStr + '');
+        let res = await fetch('api/gas/kpi-proveedores-activos-transito?fecha=' + fechaStr + '');
+        let dataOriginal = await res.json();
+
+        //console.log(dataOriginal);
+
+        if (dataOriginal.cantidad_datos > 0) {
+            indicador_activos.innerText = dataOriginal.cant_proveedores_activos.toLocaleString('es-BO');
+            indicador_total.innerText = "de " + dataOriginal.cant_proveedores.toLocaleString('es-BO');
+           
+        } else {
+            indicador_activos.innerText = "Sin Datos";
+            indicador_total.innerText = "Sin Datos";
+        }
+
+    }
+    catch (error) {
+        console.error("Ocurrió un error: ", error);
+        alert("Ocurrió un error: " + error);
+    }
+    // Ajustar mapa automáticamente al cambiar el tamaño del widget
+    //window.addEventListener('resize', () => chartMapa.resize());
+}

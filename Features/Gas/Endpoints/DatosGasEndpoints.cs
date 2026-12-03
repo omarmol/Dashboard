@@ -66,5 +66,20 @@ public static class DatosGasEndpoints
         {
             return Results.Ok(await servicio.ObtenerPorFechaAsync(fecha));
         });
+
+        grupo.MapGet("/kpi-cumplimiento-transito", async (DateOnly fecha, IGasKpiService servicio) =>
+        {
+            return Results.Ok(await servicio.ObtenerCumplimientoTransitoAsync(fecha));
+        });
+
+        grupo.MapGet("/kpi-cumplimiento-programado-transito", async (DateOnly fecha, IGasKpiService servicio) =>
+        {
+            return Results.Ok(await servicio.ObtenerCumplimientoProgramadoTransitoAsync(fecha));
+        });
+
+        grupo.MapGet("/kpi-proveedores-activos-transito", async (DateOnly fecha, IGasKpiService servicio) =>
+        {
+            return Results.Ok(await servicio.ObtenerProveedoresActivosTransitoAsync(fecha));
+        });
     }
 }

@@ -59,11 +59,11 @@ public class CargarExcelService : ICargarExcelService
             Fuente("gas_transito_resumen",
             [
                 Texto("proveedor", "Proveedor"),
-                Texto("cliente", "Cliente"),
-                Numero("programado", "Programado"),
+                Texto("cliente", "Cliente", obligatoria: false),
+                Numero("programado", "Programado", obligatoria: false),
                 Numero("porcentaje_participacion", "% Participación", obligatoria: false),
-                Numero("ejecutado", "Ejecutado"),
-                Numero("hoy", "Hoy"),
+                Numero("ejecutado", "Ejecutado", obligatoria: false),
+                Numero("hoy", "Hoy", obligatoria: false),
                 Numero("entrega_mutun", "Entrega en Mutun", obligatoria: false)
             ])
         ]),

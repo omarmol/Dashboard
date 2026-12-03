@@ -37,7 +37,9 @@ public class GasTransitoResumenService : IGasTransitoResumenService
                     ROUND(ISNULL(hoy, 0), 2) AS hoy,
                     ROUND(ISNULL(entrega_mutun, 0), 2) AS entrega_mutun
                 FROM gas_transito_resumen 
-                WHERE CAST(fecha AS DATE) = @fechaFiltro";
+                WHERE 1=1
+                AND (NOT cliente IS NULL AND cliente <> '')
+                AND CAST(fecha AS DATE) = @fechaFiltro";
 
         await using var conexion = new SqlConnection(_connectionString);
         await conexion.OpenAsync();

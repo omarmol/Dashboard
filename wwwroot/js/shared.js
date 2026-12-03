@@ -473,6 +473,18 @@
 
         // COMERCIAL
 
+        cargarSiExiste(CargarGasCumplimientoEjecutadoKpi, 'dotComKpiVolumenEjecutado',
+            fechaStr);
+
+        cargarSiExiste(CargarGasProgramadoTransitoKpi, 'dotComKpiVolumenProgramado',
+            fechaStr);
+
+        cargarSiExiste(CargarGasCumplimientoProgramadoKpi, 'dotComKpiProgramadoHoy',
+            fechaStr);
+
+         cargarSiExiste(CargarGasProveedoresActivosKpi, 'dotComKpiProveedoresActivos',
+            fechaStr);
+
         cargarSiExiste(CargarGasTransitoResumen, 'chartGasTransitoResumen',
             TEMA_DASHBOARD,
             'Flujo Argentina → Bolivia → Brasil',

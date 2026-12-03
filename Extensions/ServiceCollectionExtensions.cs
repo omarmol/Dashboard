@@ -39,8 +39,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ILeyendasService, LeyendasService>();
         services.AddScoped<IOleBarcosAricaService, OleBarcosAricaService>();
         services.AddScoped<IPolCumplimientoService, PolCumplimientoService>();
-        services.AddScoped<IPolCapacidadService, PolCapacidadService>();    
-
+        services.AddScoped<IPolCapacidadService, PolCapacidadService>();
+        services.AddScoped<IGasKpiService, GasKpiService>();
 
         return services;
     }
