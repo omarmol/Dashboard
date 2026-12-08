@@ -471,6 +471,16 @@
             'PCS',
             'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PCS');
 
+        cargarSiExiste(CargarPerfil, 'chartPCOLP1',
+            TEMA_DASHBOARD,
+            'PCOLP-I',
+            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PCOLP-1');
+
+        cargarSiExiste(CargarPerfil, 'chartPCPV',
+            TEMA_DASHBOARD,
+            'PCPV',
+            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PCPV');
+
         // COMERCIAL
 
         cargarSiExiste(CargarGasCumplimientoEjecutadoKpi, 'dotComKpiVolumenEjecutado',
@@ -565,7 +575,7 @@
 
     function inicializarInmovilizar() {
         const control = document.getElementById('switchInmovilizar');
-        let estado = localStorage.getItem(CLAVE_INMOVILIZAR) || 'no';
+        let estado = localStorage.getItem(CLAVE_INMOVILIZAR) || 'si';
         if (estado !== 'si' && estado !== 'no') {
             throw new Error('El estado de inmovilización no es válido: ' + estado);
         }

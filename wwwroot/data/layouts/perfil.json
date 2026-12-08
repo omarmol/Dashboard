@@ -32,5 +32,19 @@
         "id": "gi-perfil-pcs",
         "x": 6,
         "y": 106
+    },
+    {
+        "w": 6,
+        "h": 12,
+        "id": "gi-perfil-pcolp1",
+        "x": 0,
+        "y": 112
+    },
+    {
+        "w": 6,
+        "h": 12,
+        "id": "gi-perfil-pcpv",
+        "x": 6,
+        "y": 112
     }
 ]

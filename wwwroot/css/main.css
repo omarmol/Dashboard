@@ -1077,9 +1077,9 @@ button.pestana {
     justify-content: space-between;
     align-items: baseline;
     gap: 16px;
-    padding: 6px 0;
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 15px;
+    /* padding: 6px 0; */
+    /* font-family: 'Consolas', 'Courier New', monospace; */
+    font-size: 14px;
 }
 
 .tm-label {
