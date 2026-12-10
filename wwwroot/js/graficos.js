@@ -166,7 +166,7 @@ function GraficarDonut(objetoEcharts, datos, titulo, subTitulo, unidadMedida) {
     }
 }
 
-function GraficarBarrasVerticales(objetoEcharts, datos, series, titulo, subTitulo, unidadMedida) {
+function GraficarBarrasVerticales(objetoEcharts, datos, series, titulo, subTitulo, unidadMedida, mostrarLeyenda) {
 
     try {
 
@@ -177,11 +177,13 @@ function GraficarBarrasVerticales(objetoEcharts, datos, series, titulo, subTitul
             // },
             tooltip: {
                 trigger: 'axis',
+                //formatter: '{b}: {c} ' + unidadMedida,
                 axisPointer: { type: 'shadow' }
             },
             legend: {
                 right: '5%',
-                top: '0%'
+                top: '0%',
+                show: mostrarLeyenda
             },
             grid: {
                 top: '15%',
@@ -214,7 +216,7 @@ function GraficarBarrasVerticales(objetoEcharts, datos, series, titulo, subTitul
     }
 }
 
-function GraficarBarrasHorizontales(objetoEcharts, datos, series, titulo, subTitulo, unidadMedida) {
+function GraficarBarrasHorizontales(objetoEcharts, datos, series, titulo, subTitulo, unidadMedida, mostrarLeyenda) {
 
     try {
 
@@ -229,7 +231,8 @@ function GraficarBarrasHorizontales(objetoEcharts, datos, series, titulo, subTit
             },
             legend: {
                 right: '5%',
-                top: '0%'
+                top: '0%',
+                show: mostrarLeyenda
             },
             grid: {
                 top: '10%',
@@ -274,7 +277,12 @@ function GraficarMapa(objetoEcharts, datos, nombreMapa, titulo, subTitulo, unida
             // },
             tooltip: {
                 trigger: 'item',
-                formatter: '{b}:<br/>Volumen: <b>{c} MMmc</b>'
+                formatter: p => {
+                            if (isNaN(p.value))
+                                return p.name;
+                            else
+                                return p.name + '<br>' + 'Volumen: ' + p.value + ' MMmc' + '<br>' + 'Volumen: ' + (p.value * 35.3147).toFixed(2) + ' MMpcd';
+                        }
             },
             visualMap: {
                 show: false,
@@ -308,7 +316,12 @@ function GraficarMapa(objetoEcharts, datos, nombreMapa, titulo, subTitulo, unida
                     label: {
                         show: true,
                         // Muestra el nombre del Departamento y su Volumen directamente sobre el mapa
-                        formatter: '{b}\n{c} MMmc',
+                        formatter: p => {
+                            if (isNaN(p.value))
+                                return p.name;
+                            else
+                                return p.name + '\n' + p.value + ' MMmc';
+                        },
                         //formatter: '{b}{c} MMmc</b>',
                         fontSize: 10,
                         fontWeight: 'bold',

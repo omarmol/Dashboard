@@ -16,7 +16,7 @@ async function CargarPolRecepciones(nombreDOM, tema, titulo, subTitulo, unidadMe
 
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasVerticales(eChart, dataOriginal.poliducto, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasVerticales(eChart, dataOriginal.poliducto, series, titulo, subTitulo, unidadMedida, true)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }
@@ -55,7 +55,7 @@ async function CargarPolEntregas(nombreDOM, tema, titulo, subTitulo, unidadMedid
 
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasVerticales(eChart, dataOriginal.poliducto, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasVerticales(eChart, dataOriginal.poliducto, series, titulo, subTitulo, unidadMedida, true)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }
@@ -99,7 +99,7 @@ async function CargarPolCumplimientoEntregas(nombreDOM, tema, titulo, subTitulo,
         });
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasVerticales(eChart, dataOriginal.poliducto, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasVerticales(eChart, dataOriginal.poliducto, series, titulo, subTitulo, unidadMedida, false)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }

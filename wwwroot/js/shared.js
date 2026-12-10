@@ -364,7 +364,7 @@
         cargarSiExiste(CargarGasExportacionMercadoInterno, 'chartGasEntregasDuctos',
             TEMA_DASHBOARD,
             'Exportación / Mercado Interno',
-            'Por Mercado', 'MMpc', fechaStr);
+            'Por Mercado', 'MMmc', fechaStr);
 
         cargarSiExiste(CargarGasUsoDiario, 'chartGasCapacidad',
             TEMA_DASHBOARD,

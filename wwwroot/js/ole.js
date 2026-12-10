@@ -304,7 +304,7 @@ async function CargarOleEntregasCrudo(nombreDOM, tema, titulo, subTitulo, unidad
 
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasVerticales(eChart, dataOriginal.campo, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasVerticales(eChart, dataOriginal.campo, series, titulo, subTitulo, unidadMedida, true)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }
@@ -343,7 +343,7 @@ async function CargarOleEntregasGlp(nombreDOM, tema, titulo, subTitulo, unidadMe
         
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasVerticales(eChart, dataOriginal.campo, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasVerticales(eChart, dataOriginal.campo, series, titulo, subTitulo, unidadMedida, true)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }

@@ -176,7 +176,7 @@ async function CargarGasExportacionMercadoInterno(nombreDOM, tema, titulo, subTi
 
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasVerticales(eChart, dataOriginal.campo, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasVerticales(eChart, dataOriginal.campo, series, titulo, subTitulo, unidadMedida, true)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }
@@ -296,7 +296,7 @@ async function CargarGasUsoDiario(nombreDOM, tema, titulo, subTitulo, unidadMedi
             data: dataOriginal.porcentaje_uso });
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasHorizontales(eChart, dataOriginal.sistema, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasHorizontales(eChart, dataOriginal.sistema, series, titulo, subTitulo, unidadMedida, false)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }
@@ -332,7 +332,7 @@ async function CargarGasRecepcionesXCargador(nombreDOM, tema, titulo, subTitulo,
         series.push({ name: 'Hoy', type: 'bar', data: dataOriginal.hoy });
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasHorizontales(eChart, dataOriginal.campo, series, titulo, subTitulo, unidadMedida);
+            GraficarBarrasHorizontales(eChart, dataOriginal.campo, series, titulo, subTitulo, unidadMedida, true);
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }
@@ -376,7 +376,7 @@ async function CargarGasTransporteXSistema(nombreDOM, tema, titulo, subTitulo, u
 
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasHorizontales(eChart, dataOriginal.sistema, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasHorizontales(eChart, dataOriginal.sistema, series, titulo, subTitulo, unidadMedida, false)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }
@@ -453,7 +453,7 @@ async function CargarGasVolumenEjecutadoXProveedor(nombreDOM, tema, titulo, subT
 
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasHorizontales(eChart, dataOriginal.proveedor, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasHorizontales(eChart, dataOriginal.proveedor, series, titulo, subTitulo, unidadMedida, false)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }
@@ -496,7 +496,7 @@ async function CargarGasVolumenEjecutadoXCliente(nombreDOM, tema, titulo, subTit
 
 
         if (dataOriginal.cantidad_datos > 0) {
-            GraficarBarrasHorizontales(eChart, dataOriginal.cliente, series, titulo, subTitulo, unidadMedida)
+            GraficarBarrasHorizontales(eChart, dataOriginal.cliente, series, titulo, subTitulo, unidadMedida, false)
         } else {
             GraficarSinDatos(eChart, titulo, subTitulo);
         }

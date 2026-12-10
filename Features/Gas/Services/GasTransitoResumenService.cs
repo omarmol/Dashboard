@@ -39,7 +39,8 @@ public class GasTransitoResumenService : IGasTransitoResumenService
                 FROM gas_transito_resumen 
                 WHERE 1=1
                 AND (NOT cliente IS NULL AND cliente <> '')
-                AND CAST(fecha AS DATE) = @fechaFiltro";
+                AND CAST(fecha AS DATE) = @fechaFiltro
+                ORDER BY ejecutado ASC";
 
         await using var conexion = new SqlConnection(_connectionString);
         await conexion.OpenAsync();
