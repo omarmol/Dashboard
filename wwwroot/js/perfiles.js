@@ -8,6 +8,10 @@
                 let res = await fetch('api/perfil/general?fecha=' + fechaStr + '&ducto=' + ducto);
                 let dataOriginal = await res.json();
 
+                objDOM.closest('.tp-panel').querySelector('.tp-unit').textContent = dataOriginal.cantidad_lotes + (dataOriginal.cantidad_lotes === 1 ? ' lote' : ' lotes');
+
+                //console.log(dataOriginal);
+
                 dataOriginal.lotePerfiles.forEach(lote => {
                     lote.color = PRODUCTOS[lote.producto] ?? '#000000';
                 });
@@ -62,12 +66,14 @@
                     markLine: {
                         symbol: ['none', 'none'], animation: false,
                         lineStyle: { type: 'dashed', color: '#d9a066', width: 1 },
-                        data: estaciones.map(e => ({
+                        data: estaciones.map((e, i) => ({
                             xAxis: e.km,
                             label: {
                                 formatter: e.descripcionPunto + ' · ' + e.km.toFixed(2).replace(/\.?0+$/, '') + ' km',
-                                position: 'end', rotate: e.vertical ? 90 : 45,
-                                align: 'left', verticalAlign: 'middle',
+                                position: 'end', 
+                                rotate: i === estaciones.length - 1 ? 90 : 45,
+                                align: 'left', 
+                                verticalAlign: 'middle',
                                 color: '#c77a1e', fontWeight: 600, fontSize: 12
                             }
                         }))
@@ -141,7 +147,7 @@
 
                 //console.log(serieLotes);
 
-                GraficarPerfil(eChart, dataOriginal.ductoPerfiles.longitud_ducto, seriePerfil, serieLeyenda, serieEstaciones, serieLotes, visualMap, legend, tooltip, titulo, subTitulo, unidadMedida);
+                GraficarPerfil(eChart, dataOriginal.longitud_ducto, seriePerfil, serieLeyenda, serieEstaciones, serieLotes, visualMap, legend, tooltip, titulo, subTitulo, unidadMedida);
 
                 eChart.hideLoading();
 

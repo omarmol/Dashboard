@@ -456,25 +456,37 @@
             'OSSA-1',
             'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'OSSA-1');
 
-        cargarSiExiste(CargarPerfil, 'chartPVT',
+        cargarSiExiste(CargarPerfil, 'chartPCOLP1',
             TEMA_DASHBOARD,
-            'PVT',
-            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PVT');
+            'PCOLP-I',
+            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PCOLP-1');
 
-        cargarSiExiste(CargarPerfil, 'chartPCOLP2',
-            TEMA_DASHBOARD,
-            'PCOLP-2',
-            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PCOLP-2');
 
         cargarSiExiste(CargarPerfil, 'chartPCS',
             TEMA_DASHBOARD,
             'PCS',
             'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PCS');
 
-        cargarSiExiste(CargarPerfil, 'chartPCOLP1',
+        cargarSiExiste(CargarPerfil, 'chartPVT',
             TEMA_DASHBOARD,
-            'PCOLP-I',
-            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PCOLP-1');
+            'PVT',
+            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PVT');
+
+
+        cargarSiExiste(CargarPerfil, 'chartPCOLP2',
+            TEMA_DASHBOARD,
+            'PCOLP-2',
+            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PCOLP-2');
+
+        cargarSiExiste(CargarPerfil, 'chartPCSZ1',
+            TEMA_DASHBOARD,
+            'PCSZ-1',
+            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PCSZ-1');
+
+        cargarSiExiste(CargarPerfil, 'chartPSP',
+            TEMA_DASHBOARD,
+            'PSP',
+            'Posición real (Km) por lote/interfase, sobre perfil de elevación', 'Km', fechaStr, 'PSP');
 
         cargarSiExiste(CargarPerfil, 'chartPCPV',
             TEMA_DASHBOARD,

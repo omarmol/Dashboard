@@ -83,9 +83,13 @@ public class CargarExcelService : ICargarExcelService
         new("per_lotes",
         [
             Fuente("perfil_ossa1", ColumnasPerfil("OSSA-1")),
+            Fuente("perfil_pcolp1", ColumnasPerfil("PCOLP-1", "ESKTA", 323)),
+            Fuente("perfil_pcs", ColumnasPerfil("PCS", "EQQH", 303)),
             Fuente("perfil_pvt", ColumnasPerfil("PVT", "TJA", 175)),
-            Fuente("perfil_pcolpii", ColumnasPerfil("PCOLP-2", "EORU", 163)),
-            Fuente("perfil_pcs", ColumnasPerfil("PCS", "EQQH", 303))
+            Fuente("perfil_pcolp2", ColumnasPerfil("PCOLP-2", "EORU", 162)),
+            Fuente("perfil_pcsz1", ColumnasPerfil("PCSZ-1", "EQQH", 267)),
+            Fuente("perfil_psp", ColumnasPerfil("PSP", "POTOSÍ", 109)),
+            Fuente("perfil_pcpv", ColumnasPerfil("PCPV", "EPTOV", 226))
         ]),
         new("imagenes",
         [
@@ -427,7 +431,7 @@ public class CargarExcelService : ICargarExcelService
             return string.Empty;
 
         if (celda.TryGetValue<string>(out var valor))
-            return valor;
+            return valor.Trim();
 
         var contexto = columna is null ? "" : $" de '{columna}'";
         throw new InvalidOperationException($"El valor de la celda {celda.Address}{contexto} no es texto válido.");

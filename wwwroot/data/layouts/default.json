@@ -242,37 +242,51 @@
     {
         "w": 6,
         "h": 12,
-        "id": "gi-perfil-pvt",
+        "id": "gi-perfil-pcolp1",
         "x": 6,
         "y": 94
     },
     {
         "w": 6,
         "h": 12,
-        "id": "gi-perfil-pcolp2",
+        "id": "gi-perfil-pcs",
         "x": 0,
         "y": 106
     },
     {
         "w": 6,
         "h": 12,
-        "id": "gi-perfil-pcs",
+        "id": "gi-perfil-pvt",
         "x": 6,
         "y": 106
     },
     {
         "w": 6,
         "h": 12,
-        "id": "gi-perfil-pcolp1",
+        "id": "gi-perfil-pcolp2",
         "x": 0,
         "y": 112
+    },
+    {
+        "w": 6,
+        "h": 12,
+        "id": "gi-perfil-pcsz1",
+        "x": 6,
+        "y": 112
+    },
+    {
+        "w": 6,
+        "h": 12,
+        "id": "gi-perfil-psp",
+        "x": 0,
+        "y": 115
     },
     {
         "w": 6,
         "h": 12,
         "id": "gi-perfil-pcpv",
         "x": 6,
-        "y": 112
+        "y": 115
     },
     {
         "w": 12,
