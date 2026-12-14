@@ -570,3 +570,172 @@ async function CargarGasParticipacionXCliente(nombreDOM, tema, titulo, subTitulo
     }
 
 }
+
+async function CargarGasEnTransitoMensualXProveedor(nombreDOM, tema, titulo, subTitulo, unidadMedida, fechaStr) {
+
+    try {
+        let objDOM = document.getElementById(nombreDOM);
+        let eChart = echarts.init(objDOM, tema);
+        eChart.showLoading();
+
+        let res = await fetch('api/gas/transito-resumen-mensual?fecha=' + fechaStr + '');
+        let dataOriginal = await res.json();
+
+        let [dia, mes, anio] = fechaStr.split("-").map(Number);
+        let fecha = new Date(anio, mes - 1, dia);
+
+        let diasDelMes = new Date(anio, mes, 0).getDate();
+        let dias = Array.from({ length: diasDelMes }, function (_, i) { return String(i + 1); });
+
+        // 2) Agrupar por sistema: sistema -> arreglo de valores por día
+        let porProveedor = {};
+        dataOriginal.forEach(function (f) {
+            if (!porProveedor[f.proveedor]) {
+                porProveedor[f.proveedor] = new Array(diasDelMes).fill(null);
+            }
+            porProveedor[f.proveedor][f.dia - 1] = f.ejecutado;
+        });
+
+        // 3) Construir las series de ECharts
+        let series = Object.keys(porProveedor).sort().map(function (nombre) {
+            return {
+                name: nombre,
+                type: 'line',
+                stack: 'Total',
+                symbolSize: 5,
+                symbol: 'circle',
+                areaStyle: {},
+                data: porProveedor[nombre]
+            };
+        });
+
+        //if (dataOriginal.cantidad_datos > 0) {
+        GraficarLineasHorizontales(eChart, dias, series, titulo, subTitulo, unidadMedida);
+        //} else {
+        //    GraficarSinDatos(eChart, titulo, subTitulo);
+        //}
+
+        eChart.hideLoading();
+        //eChart.resize();
+        CHARTS.push(eChart);
+
+    }
+    catch (error) {
+        console.error("Ocurrió un error: ", error);
+        alert("Ocurrió un error: " + error);
+    }
+
+}
+
+async function CargarGasEnTransitoMensualXCliente(nombreDOM, tema, titulo, subTitulo, unidadMedida, fechaStr) {
+
+    try {
+        let objDOM = document.getElementById(nombreDOM);
+        let eChart = echarts.init(objDOM, tema);
+        eChart.showLoading();
+        //console.log('api/gas/transito-resumen-mensual?fecha=' + fechaStr + '');
+        let res = await fetch('api/gas/transito-resumen-mensual?fecha=' + fechaStr + '');
+        let dataOriginal = await res.json();
+
+        let [dia, mes, anio] = fechaStr.split("-").map(Number);
+        let fecha = new Date(anio, mes - 1, dia);
+
+        let diasDelMes = new Date(anio, mes, 0).getDate();
+        let dias = Array.from({ length: diasDelMes }, function (_, i) { return String(i + 1); });
+
+
+        let porCliente = {};
+        dataOriginal.forEach(function (f) {
+            if (!porCliente[f.cliente]) {
+                porCliente[f.cliente] = new Array(diasDelMes).fill(null);
+            }
+            porCliente[f.cliente][f.dia - 1] = f.ejecutado;
+        });
+
+        // 3) Construir las series de ECharts
+        let series = Object.keys(porCliente).sort().map(function (nombre) {
+            return {
+                name: nombre,
+                type: 'line',
+                stack: 'Total',
+                symbolSize: 5,
+                symbol: 'circle',
+                areaStyle: {},
+                data: porCliente[nombre]
+            };
+        });
+
+        //if (dataOriginal.cantidad_datos > 0) {
+        GraficarLineasHorizontales(eChart, dias, series, titulo, subTitulo, unidadMedida);
+        //} else {
+        //    GraficarSinDatos(eChart, titulo, subTitulo);
+        //}
+
+        eChart.hideLoading();
+        //eChart.resize();
+        CHARTS.push(eChart);
+
+    }
+    catch (error) {
+        console.error("Ocurrió un error: ", error);
+        alert("Ocurrió un error: " + error);
+    }
+
+}
+
+
+async function CargarGasEnTransitoMensual(nombreDOM, tema, titulo, subTitulo, unidadMedida, fechaStr) {
+
+    try {
+        let objDOM = document.getElementById(nombreDOM);
+        let eChart = echarts.init(objDOM, tema);
+        eChart.showLoading();
+        //console.log('api/gas/transito-resumen-mensual?fecha=' + fechaStr + '');
+        let res = await fetch('api/gas/transito-resumen-mensual-acumulado?fecha=' + fechaStr + '');
+        let dataOriginal = await res.json();
+
+        let [dia, mes, anio] = fechaStr.split("-").map(Number);
+        let fecha = new Date(anio, mes - 1, dia);
+
+        let diasDelMes = new Date(anio, mes, 0).getDate();
+        let dias = Array.from({ length: diasDelMes }, function (_, i) { return String(i + 1); });
+
+
+        let porCliente = {};
+        dataOriginal.forEach(function (f) {
+            if (!porCliente[f.cliente]) {
+                porCliente[f.cliente] = new Array(diasDelMes).fill(null);
+            }
+            porCliente[f.cliente][f.dia - 1] = f.ejecutado;
+        });
+
+        // 3) Construir las series de ECharts
+        let series = Object.keys(porCliente).sort().map(function (nombre) {
+            return {
+                name: nombre,
+                type: 'line',
+                stack: 'Total',
+                symbolSize: 5,
+                symbol: 'circle',
+                areaStyle: {},
+                data: porCliente[nombre]
+            };
+        });
+
+        //if (dataOriginal.cantidad_datos > 0) {
+        GraficarLineasHorizontales(eChart, dias, series, titulo, subTitulo, unidadMedida);
+        //} else {
+        //    GraficarSinDatos(eChart, titulo, subTitulo);
+        //}
+
+        eChart.hideLoading();
+        //eChart.resize();
+        CHARTS.push(eChart);
+
+    }
+    catch (error) {
+        console.error("Ocurrió un error: ", error);
+        alert("Ocurrió un error: " + error);
+    }
+
+}

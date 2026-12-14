@@ -81,5 +81,15 @@ public static class DatosGasEndpoints
         {
             return Results.Ok(await servicio.ObtenerProveedoresActivosTransitoAsync(fecha));
         });
+
+        grupo.MapGet("/transito-resumen-mensual", async (DateOnly fecha, IGasTransitoResumenService servicio) =>
+        {
+            return Results.Ok(await servicio.ObtenerMensualPorFechaAsync(fecha));
+        });
+
+        grupo.MapGet("/transito-resumen-acumulado-mensual", async (DateOnly fecha, IGasTransitoResumenService servicio) =>
+        {
+            return Results.Ok(await servicio.ObtenerAcumuladoMensualPorFechaAsync(fecha));
+        });
     }
 }

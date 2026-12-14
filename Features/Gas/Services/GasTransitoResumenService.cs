@@ -89,4 +89,103 @@ public class GasTransitoResumenService : IGasTransitoResumenService
 
         return resultado;
     }
+
+    public async Task<object> ObtenerMensualPorFechaAsync(DateOnly fecha)
+    {
+
+        DateTime fechaInicio = new DateTime(fecha.Year, fecha.Month, 1);
+
+        var lista = new List<object>();
+        var cantidad_datos = 0;
+
+        const string sql = @"
+                SELECT 
+                    proveedor,
+                    cliente,
+                    DAY(fecha) AS dia,
+                    ROUND(ISNULL(programado, 0), 2) AS programado,
+                    ROUND(ISNULL(ejecutado, 0), 2) AS ejecutado
+                FROM gas_transito_resumen 
+                WHERE 1=1 
+                AND (NOT cliente IS NULL AND cliente <> '')
+                AND CAST(fecha AS DATE) >= @fechaInicio AND CAST(fecha AS DATE) <= @fechaFin
+                ORDER BY proveedor, DAY(fecha)";
+
+        await using var conexion = new SqlConnection(_connectionString);
+        await conexion.OpenAsync();
+
+        await using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.Add("@fechaInicio", System.Data.SqlDbType.Date).Value =
+            fechaInicio;
+        
+        comando.Parameters.Add("@fechaFin", System.Data.SqlDbType.Date).Value =
+            fecha.ToDateTime(TimeOnly.MinValue);
+
+        await using var lector = await comando.ExecuteReaderAsync();
+
+        while (await lector.ReadAsync())
+        {
+            lista.Add(new
+            {
+                proveedor = lector.GetStringOrEmpty("proveedor"),
+                cliente = lector.GetStringOrEmpty("cliente"),
+                dia = lector.GetRequiredInt32("dia"),
+                programado = lector.GetDoubleOrDefault("programado", 0),
+                ejecutado = lector.GetDoubleOrDefault("ejecutado", 0)   
+            });
+            
+            cantidad_datos = cantidad_datos + 1;
+
+        }
+
+        return lista;
+    }
+
+    public async Task<object> ObtenerAcumuladoMensualPorFechaAsync(DateOnly fecha)
+    {
+
+        DateTime fechaInicio = new DateTime(fecha.Year, fecha.Month, 1);
+
+        var lista = new List<object>();
+        var cantidad_datos = 0;
+
+        const string sql = @"
+                SELECT 
+                    DAY(fecha) AS dia,
+                    ROUND(SUM(ISNULL(programado, 0)), 2) AS programado,
+                    ROUND(SUM(ISNULL(ejecutado, 0)), 2) AS ejecutado
+                FROM gas_transito_resumen 
+                WHERE 1=1
+                AND (NOT cliente IS NULL AND cliente <> '')
+                AND CAST(fecha AS DATE) >= @fechaInicio AND CAST(fecha AS DATE) <= @fechaFin
+                GROUP BY DAY(fecha)
+                ORDER BY DAY(fecha)";
+
+        await using var conexion = new SqlConnection(_connectionString);
+        await conexion.OpenAsync();
+
+        await using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.Add("@fechaInicio", System.Data.SqlDbType.Date).Value =
+            fechaInicio;
+        
+        comando.Parameters.Add("@fechaFin", System.Data.SqlDbType.Date).Value =
+            fecha.ToDateTime(TimeOnly.MinValue);
+
+        await using var lector = await comando.ExecuteReaderAsync();
+
+        while (await lector.ReadAsync())
+        {
+            lista.Add(new
+            {
+                dia = lector.GetRequiredInt32("dia"),
+                programado = lector.GetDoubleOrDefault("programado", 0),
+                ejecutado = lector.GetDoubleOrDefault("ejecutado", 0)   
+            });
+            
+            cantidad_datos = cantidad_datos + 1;
+
+        }
+
+        return lista;
+    }
 }

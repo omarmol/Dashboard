@@ -74,5 +74,19 @@
         "id": "gi-com-participacion-cliente",
         "x": 6,
         "y": 170
+    },
+    {
+        "w": 6,
+        "h": 12,
+        "id": "gi-com-evolucion-mensual-proveedor",
+        "x": 0,
+        "y": 180
+    },
+    {
+        "w": 6,
+        "h": 12,
+        "id": "gi-com-evolucion-mensual-cliente",
+        "x": 6,
+        "y": 180
     }
 ]

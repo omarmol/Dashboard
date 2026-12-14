@@ -518,6 +518,16 @@
         
         cargarSiExiste(CargarGasParticipacionXProveedor, 'domParticipacionProveedor', TEMA_DASHBOARD, 'Participación x Proveedor', 'Proveedores (Argentina)', '%', fechaStr);
         cargarSiExiste(CargarGasParticipacionXCliente, 'domParticipacionCliente', TEMA_DASHBOARD, 'Participación x Cliente', 'Clientes (Brasil)', '%', fechaStr);
+
+        cargarSiExiste(CargarGasEnTransitoMensualXProveedor, 'chartGasEvolucionMensualProveedor',
+            TEMA_DASHBOARD,
+            'Evolución Mensual por proveedor',
+            '', 'MMpcd', fechaStr);
+
+        cargarSiExiste(CargarGasEnTransitoMensualXCliente, 'chartGasEvolucionMensualCliente',
+            TEMA_DASHBOARD,
+            'Evolución Mensual por cliente',
+            '', 'MMpcd', fechaStr);
         // //CargarGasTransporteXSistema(fechaStr);
         // //imgOleaje
         cargarSiExiste(CargarImagenOleaje, 'imgOleaje', fechaStr);
